@@ -1,15 +1,19 @@
 package com.example.animecatalog.view;
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,9 +26,13 @@ import com.example.animecatalog.model.Anime;
 import com.example.animecatalog.network.RetrofitClient;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
-import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -40,9 +48,16 @@ public class HomeFragment extends Fragment {
 
     private RecyclerView recyclerView;
     private GenreSectionAdapter adapter;
-    private EditText searchEditText;
     private Chip chipPopular, chipNew, chipTopRated;
     private ExtendedFloatingActionButton fabRandom;
+
+    // Элементы для фактов
+    private LinearLayout bellContainer;
+    private ImageView btnBell;
+    private LinearLayout factPopupLayout;
+    private TextView tvFactPopup;
+    private Handler handler = new Handler();
+    private JSONArray factsArray;
 
     private List<Anime> allAnimeList = new ArrayList<>();
     private List<GenreSection> allSections = new ArrayList<>();
@@ -53,36 +68,29 @@ public class HomeFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
         recyclerView = view.findViewById(R.id.rvTopAnime);
-        searchEditText = view.findViewById(R.id.searchEditText);
         chipPopular = view.findViewById(R.id.chipPopular);
         chipNew = view.findViewById(R.id.chipNew);
         chipTopRated = view.findViewById(R.id.chipTopRated);
         fabRandom = view.findViewById(R.id.fabRandom);
 
+        // Инициализация элементов для фактов
+        bellContainer = view.findViewById(R.id.bellContainer);
+        btnBell = view.findViewById(R.id.btnBell);
+        factPopupLayout = view.findViewById(R.id.factPopupLayout);
+        tvFactPopup = view.findViewById(R.id.tvFactPopup);
+
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
 
-        setupSearchListener();
         setupChipListeners();
         setupFabListener();
+        setupBellListener();
+
+        // Загружаем факты
+        loadFactsFromJson();
 
         fetchDataAndGroup();
 
         return view;
-    }
-
-    private void setupSearchListener() {
-        searchEditText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                filterAnime(s.toString());
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
-        });
     }
 
     private void setupChipListeners() {
@@ -103,6 +111,98 @@ public class HomeFragment extends Fragment {
         });
     }
 
+    private void setupBellListener() {
+        // Вешаем обработчик на контейнер
+        bellContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Log.d("HomeFragment", "Колокольчик нажат!");
+                showRandomFact();
+            }
+        });
+
+        // Дополнительно вешаем на саму иконку
+        btnBell.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Log.d("HomeFragment", "Иконка нажата!");
+                showRandomFact();
+            }
+        });
+
+        // При нажатии на popup скрываем его
+        factPopupLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                hideFactPopup();
+            }
+        });
+    }
+
+    // Загрузка фактов из JSON
+    private void loadFactsFromJson() {
+        try {
+            InputStream inputStream = getActivity().getAssets().open("anime_facts.json");
+            int size = inputStream.available();
+            byte[] buffer = new byte[size];
+            inputStream.read(buffer);
+            inputStream.close();
+
+            String jsonString = new String(buffer, "UTF-8");
+            JSONObject jsonObject = new JSONObject(jsonString);
+            factsArray = jsonObject.getJSONArray("facts");
+
+            Log.d("HomeFragment", "Загружено фактов: " + factsArray.length());
+        } catch (IOException | JSONException e) {
+            e.printStackTrace();
+            factsArray = new JSONArray();
+            Log.e("HomeFragment", "Ошибка загрузки фактов: " + e.getMessage());
+        }
+    }
+
+    // Показать случайный факт
+    private void showRandomFact() {
+        Log.d("HomeFragment", "showRandomFact() вызван");
+
+        if (factsArray != null && factsArray.length() > 0) {
+            try {
+                Random random = new Random();
+                int index = random.nextInt(factsArray.length());
+                JSONObject factObject = factsArray.getJSONObject(index);
+                String factText = factObject.getString("text");
+
+                // Показываем факт
+                tvFactPopup.setText(factText);
+                factPopupLayout.setVisibility(View.VISIBLE);
+
+                Log.d("HomeFragment", "Факт показан: " + factText);
+
+                // Автоматически скрыть через 5 секунд
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (factPopupLayout.getVisibility() == View.VISIBLE) {
+                            hideFactPopup();
+                        }
+                    }
+                }, 5000);
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+                Toast.makeText(getActivity(), "Ошибка загрузки факта", Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            Toast.makeText(getActivity(), "Факты временно недоступны", Toast.LENGTH_SHORT).show();
+            Log.e("HomeFragment", "factsArray пуст или равен null");
+        }
+    }
+
+    // Скрыть popup с фактом
+    private void hideFactPopup() {
+        factPopupLayout.setVisibility(View.GONE);
+        handler.removeCallbacksAndMessages(null);
+    }
+
     private void openAnimeDetail(Anime anime) {
         AnimeDetailFragment fragment = new AnimeDetailFragment();
         Bundle args = new Bundle();
@@ -114,24 +214,6 @@ public class HomeFragment extends Fragment {
                 .replace(R.id.fragment_container, fragment)
                 .addToBackStack(null)
                 .commit();
-    }
-
-    private void filterAnime(String query) {
-        if (query.isEmpty()) {
-            applyFilters();
-            return;
-        }
-
-        List<Anime> filteredList = new ArrayList<>();
-        for (Anime anime : allAnimeList) {
-            if (anime.getTitle().toLowerCase().contains(query.toLowerCase())) {
-                filteredList.add(anime);
-            }
-        }
-
-        List<GenreSection> filteredSections = groupAnimeByGenre(filteredList);
-        adapter = new GenreSectionAdapter(filteredSections);
-        recyclerView.setAdapter(adapter);
     }
 
     private void applyFilters() {
@@ -205,5 +287,11 @@ public class HomeFragment extends Fragment {
         }
 
         return sections;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        handler.removeCallbacksAndMessages(null);
     }
 }

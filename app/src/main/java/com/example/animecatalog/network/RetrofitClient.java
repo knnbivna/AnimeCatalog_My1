@@ -4,7 +4,7 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
-    private static final String BASE_URL = "https://b8df7420-7b28-4a5a-b34c-0b9f42818955.mock.pstmn.io";
+    private static final String BASE_URL = "https://6cbfd4e8-91b0-439a-9d3d-8dbf518df63c.mock.pstmn.io/";
     private static Retrofit retrofit = null;
 
     public static ApiService getApiService() {

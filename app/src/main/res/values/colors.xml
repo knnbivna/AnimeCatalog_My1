@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Основные цвета (убираем дубликаты) -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Material цвета (стандартные) - каждый по одному разу -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
+
+    <!-- Темная тема - основные цвета -->
+    <color name="dark_background">#121212</color>
+    <color name="dark_surface">#1E1E1E</color>
+    <color name="dark_blue">#1A2A3A</color>
+    <color name="medium_blue">#2C3E50</color>
+    <color name="light_blue">#34495E</color>
+    <color name="fab_blue">#1E2A3A</color>
+    <color name="chip_stroke">#3A4A5A</color>
+
+    <!-- Дополнительные темные оттенки для текста и элементов -->
+    <color name="text_primary">#E0E0E0</color>
+    <color name="text_secondary">#A0A0A0</color>
+    <color name="card_dark">#2D2D2D</color>
+    <color name="divider_dark">#3D3D3D</color>
 </resources>

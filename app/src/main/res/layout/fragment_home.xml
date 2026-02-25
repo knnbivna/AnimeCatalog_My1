@@ -4,86 +4,65 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="#F5EBDD">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="#0D1248"
         app:elevation="4dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="12dp">
+            android:orientation="vertical">
 
-            <!-- ЗАГОЛОВОК С ГРАДИЕНТОМ -->
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/gradient_header"
-                android:padding="16dp">
+                android:layout_height="90dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🎬 Anime Catalog"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:textColor="@android:color/white"
-                    android:fontFamily="sans-serif-medium"/>
-            </RelativeLayout>
-
-            <!-- ПОИСКОВАЯ СТРОКА -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="28dp"
-                app:cardElevation="4dp"
-                app:strokeWidth="0dp">
+                    android:layout_centerVertical="true"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.1"
+                    android:text="ANINET"
+                    android:textColor="#FFFFFF"
+                    android:textSize="36sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="4dp">
+                    android:id="@+id/bellContainer"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🔍"
-                        android:textSize="20sp"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="8dp"/>
-
-                    <EditText
-                        android:id="@+id/searchEditText"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:hint="Поиск аниме..."
-                        android:background="@android:color/transparent"
-                        android:paddingTop="12dp"
-                        android:paddingBottom="12dp"
-                        android:paddingEnd="12dp"
-                        android:textSize="16sp"
-                        android:maxLines="1"
-                        android:imeOptions="actionSearch"/>
+                    <ImageView
+                        android:id="@+id/btnBell"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_bell"
+                        app:tint="#FFFFFF" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </RelativeLayout>
 
-            <!-- БЫСТРЫЕ ФИЛЬТРЫ -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:scrollbars="none"
-                android:layout_marginTop="12dp">
+                android:background="#F5F5F5"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:scrollbars="none">
 
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/quickFiltersChipGroup"
@@ -91,57 +70,77 @@
                     android:layout_height="wrap_content"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    app:singleSelection="false">
+                    app:chipSpacing="8dp">
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipPopular"
+                        style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="🔥 Популярные"
-                        android:textColor="@android:color/white"
-                        app:chipBackgroundColor="#FF6B6B"
-                        style="@style/Widget.Material3.Chip.Filter"/>
+                        android:text="Популярное"
+                        android:textColor="#9C27B0"
+                        app:chipBackgroundColor="#FFFFFF"
+                        app:chipStrokeColor="#9C27B0"
+                        app:chipStrokeWidth="1dp" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipNew"
+                        style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="✨ Новинки"
-                        android:textColor="@android:color/white"
-                        app:chipBackgroundColor="#4ECDC4"
-                        style="@style/Widget.Material3.Chip.Filter"/>
+                        android:text="Новинки"
+                        android:textColor="#9C27B0"
+                        app:chipBackgroundColor="#FFFFFF"
+                        app:chipStrokeColor="#9C27B0"
+                        app:chipStrokeWidth="1dp" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipTopRated"
+                        style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="⭐ Топ рейтинг"
-                        android:textColor="@android:color/white"
-                        app:chipBackgroundColor="#FFD93D"
-                        style="@style/Widget.Material3.Chip.Filter"/>
+                        android:text="Топ рейтинг"
+                        android:textColor="#9C27B0"
+                        app:chipBackgroundColor="#FFFFFF"
+                        app:chipStrokeColor="#9C27B0"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipHorror"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ужасы"
+                        android:textColor="#9C27B0"
+                        app:chipBackgroundColor="#FFFFFF"
+                        app:chipStrokeColor="#9C27B0"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFantasy"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Фэнтези"
+                        android:textColor="#9C27B0"
+                        app:chipBackgroundColor="#FFFFFF"
+                        app:chipStrokeColor="#9C27B0"
+                        app:chipStrokeWidth="1dp" />
 
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
-
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- СПИСОК АНИМЕ -->
-    <androidx.core.widget.NestedScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTopAnime"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:clipToPadding="false"
+        android:paddingTop="8dp"
+        android:paddingBottom="88dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvTopAnime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="8dp"
-            android:paddingBottom="80dp"
-            android:clipToPadding="false"/>
-    </androidx.core.widget.NestedScrollView>
-
-    <!-- КНОПКА СЛУЧАЙНОГО АНИМЕ -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabRandom"
         android:layout_width="wrap_content"
@@ -149,9 +148,49 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:text="Случайное"
-        android:textColor="@android:color/white"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#0D1248"
         app:icon="@android:drawable/ic_menu_rotate"
-        app:iconTint="@android:color/white"
-        app:backgroundTint="#6C5CE7"/>
+        app:iconTint="#FFFFFF" />
+
+    <LinearLayout
+        android:id="@+id/factPopupLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#0D1248"
+        android:clickable="true"
+        android:elevation="8dp"
+        android:focusable="true"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/ic_bell"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvFactPopup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="Интересный факт"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

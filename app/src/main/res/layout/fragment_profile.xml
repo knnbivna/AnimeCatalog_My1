@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9F7F2"
+    android:background="#1A2A3A"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,25 +12,98 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- ШАПКА -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Мой профиль"
-            android:textSize="28sp"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="#4A443F"
-            android:layout_gravity="center"
-            android:layout_marginBottom="24dp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
 
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Мой профиль"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:fontFamily="sans-serif-medium"/>
+
+            <ImageView
+                android:id="@+id/btnEditProfile"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_person"
+                android:tint="#FFFFFF"
+                android:padding="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- КАРТОЧКА С ИМЕНЕМ -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="24dp"
             app:cardElevation="2dp"
             android:layout_marginBottom="20dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="#E6E0D8"
-            app:cardBackgroundColor="#FFFFFF">
+            app:cardBackgroundColor="#2C3E50">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="24dp"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Привет,"
+                    android:textSize="16sp"
+                    android:textColor="#A0A0A0"
+                    android:layout_marginBottom="8dp"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvUserName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Аниме-фанат"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginEnd="8dp"/>
+
+                    <ImageView
+                        android:id="@+id/btnEditNameInline"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@android:drawable/ic_menu_edit"
+                        android:tint="#6C5CE7"
+                        android:padding="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- КАРТОЧКА СО СТАТИСТИКОЙ -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="#2C3E50">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -45,25 +118,26 @@
                     android:layout_height="wrap_content"
                     android:text="0"
                     android:textSize="56sp"
-                    android:textColor="#8D7B68"
+                    android:textColor="#6C5CE7"
                     android:textStyle="bold"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Аниме в коллекции"
+                    android:text="аниме в коллекции"
                     android:textSize="14sp"
-                    android:textColor="#A7998B"
+                    android:textColor="#A0A0A0"
                     android:letterSpacing="0.05"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- КАРТОЧКА СО СТАТУСОМ -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
             android:layout_marginBottom="32dp"
-            app:cardBackgroundColor="#FFFFFF">
+            app:cardBackgroundColor="#2C3E50">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -76,7 +150,7 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:src="@android:drawable/btn_star_big_on"
-                    app:tint="#D4AF37"/>
+                    android:tint="#D4AF37"/>
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -89,61 +163,76 @@
                         android:layout_height="wrap_content"
                         android:text="Твой статус"
                         android:textSize="12sp"
-                        android:textColor="#A7998B"/>
+                        android:textColor="#A0A0A0"/>
 
                     <TextView
                         android:id="@+id/tvUserRank"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Начинающий отаку"
+                        android:text="Новичок"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="#4A443F"/>
+                        android:textColor="#FFFFFF"/>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- КНОПКИ -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTheme"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Сменить режим"
-            android:textColor="#635C55"
-            app:strokeColor="#DED6CC"
+            android:text="СМЕНИТЬ ТЕМУ"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
             app:cornerRadius="12dp"
             android:layout_marginBottom="12dp"
             app:icon="@android:drawable/ic_menu_compass"
-            app:iconTint="#8D7B68"/>
+            app:iconTint="#FFFFFF"
+            app:backgroundTint="#34495E"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAbout"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Инфо"
-            android:textColor="#635C55"
-            app:strokeColor="#DED6CC"
+            android:text="ИНФОРМАЦИЯ"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
             app:cornerRadius="12dp"
             android:layout_marginBottom="24dp"
             app:icon="@android:drawable/ic_menu_info_details"
-            app:iconTint="#8D7B68"/>
+            app:iconTint="#FFFFFF"
+            app:backgroundTint="#34495E"/>
 
+        <!-- ЗАГОЛОВОК СПИСКА -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Просмотренные аниме"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#4A443F"
+            android:textColor="#FFFFFF"
             android:layout_marginBottom="12dp"/>
 
+        <!-- RecyclerView для просмотренных аниме -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvWatched"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Пустой список (показывается когда нет данных) -->
+        <TextView
+            android:id="@+id/tvEmptyList"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:text="Список просмотренных аниме пуст"
+            android:textColor="#A0A0A0"
+            android:gravity="center"
+            android:visibility="gone"/>
 
     </LinearLayout>
 </ScrollView>
