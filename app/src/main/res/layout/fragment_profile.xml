@@ -61,7 +61,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Привет,"
+                    android:text="Добро пожаловать,"
                     android:textSize="16sp"
                     android:textColor="#A0A0A0"
                     android:layout_marginBottom="8dp"/>
