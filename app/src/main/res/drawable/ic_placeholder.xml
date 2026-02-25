@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="80dp"
+    android:viewportWidth="60"
+    android:viewportHeight="80">
+
+    <!-- Серый фон -->
+    <path
+        android:fillColor="#2C3E50"
+        android:pathData="M0,0h60v80h-60z"/>
+
+    <!-- Иконка изображения -->
+    <path
+        android:fillColor="#6C5CE7"
+        android:pathData="M20,25 L40,25 L40,45 L20,45 Z"/>
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M25,32 L35,32 L35,38 L25,38 Z"/>
+
+    <!-- Текст "Загрузка" (очень маленький) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,55 L18,55 L18,58 L15,58 Z"/>
+</vector>

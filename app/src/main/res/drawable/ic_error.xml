@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="80dp"
+    android:viewportWidth="60"
+    android:viewportHeight="80">
+
+    <!-- Фон -->
+    <path
+        android:fillColor="#34495E"
+        android:pathData="M0,0h60v80h-60z"/>
+
+    <!-- Восклицательный знак -->
+    <path
+        android:fillColor="#E74C3C"
+        android:pathData="M28,20 L32,20 L30,40 L30,40 L28,20 Z"/>
+
+    <path
+        android:fillColor="#E74C3C"
+        android:pathData="M29,45 L31,45 L31,48 L29,48 Z"/>
+</vector>

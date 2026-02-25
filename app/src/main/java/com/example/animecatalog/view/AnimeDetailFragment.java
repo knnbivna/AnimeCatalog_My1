@@ -19,7 +19,6 @@ import androidx.browser.customtabs.CustomTabColorSchemeParams;
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
-import androidx.room.Room;
 
 import com.bumptech.glide.Glide;
 import com.example.animecatalog.db.WatchedAnime;
@@ -38,10 +37,8 @@ public class AnimeDetailFragment extends Fragment {
         if (getArguments() != null) {
             anime = (Anime) getArguments().getSerializable("anime");
         }
-        db = Room.databaseBuilder(requireContext(), AppDatabase.class, "anime-db")
-                .allowMainThreadQueries()
-                .fallbackToDestructiveMigration()
-                .build();
+        // Используем singleton базы данных
+        db = DatabaseInstance.get(requireContext());
     }
 
     @Nullable
@@ -65,6 +62,13 @@ public class AnimeDetailFragment extends Fragment {
         title.setText(anime.getTitle());
         desc.setText(anime.getDescription());
         Glide.with(this).load(anime.getImageUrl()).centerCrop().into(poster);
+
+        // Проверяем, уже просмотрено ли аниме
+        WatchedAnime alreadyWatched = db.watchedAnimeDao().getWatchedById(anime.getId());
+        if (alreadyWatched != null) {
+            btnMarkAsWatched.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#4CAF50")));
+            btnMarkAsWatched.setText("Просмотрено ✓");
+        }
 
         // Кнопка поделиться
         btnShare.setOnClickListener(v -> {
@@ -132,17 +136,21 @@ public class AnimeDetailFragment extends Fragment {
 
         // Кнопка ПРОСМОТРЕНО
         btnMarkAsWatched.setOnClickListener(v -> {
-            new Thread(() -> {
-                WatchedAnime watched = new WatchedAnime(anime.getId(), anime.getTitle(), anime.getImageUrl());
-                db.watchedAnimeDao().insert(watched);
-                if (getActivity() != null) {
-                    getActivity().runOnUiThread(() -> {
-                        Toast.makeText(getContext(), "Добавлено в просмотренное!", Toast.LENGTH_SHORT).show();
-                        btnMarkAsWatched.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#4CAF50")));
-                        btnMarkAsWatched.setText("Просмотрено");
-                    });
-                }
-            }).start();
+            WatchedAnime watched = db.watchedAnimeDao().getWatchedById(anime.getId());
+            if (watched == null) {
+                // Добавляем в просмотренное
+                WatchedAnime newWatched = new WatchedAnime(anime.getId(), anime.getTitle(), anime.getImageUrl());
+                db.watchedAnimeDao().insert(newWatched);
+                btnMarkAsWatched.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#4CAF50")));
+                btnMarkAsWatched.setText("Просмотрено ✓");
+                Toast.makeText(getContext(), "Добавлено в просмотренное!", Toast.LENGTH_SHORT).show();
+            } else {
+                // Убираем из просмотренного
+                db.watchedAnimeDao().delete(watched);
+                btnMarkAsWatched.setBackgroundTintList(null);
+                btnMarkAsWatched.setText("Отметить просмотренным");
+                Toast.makeText(getContext(), "Удалено из просмотренного", Toast.LENGTH_SHORT).show();
+            }
         });
 
         return view;

@@ -206,33 +206,5 @@
             app:iconTint="#FFFFFF"
             app:backgroundTint="#34495E"/>
 
-        <!-- ЗАГОЛОВОК СПИСКА -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Просмотренные аниме"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="12dp"/>
-
-        <!-- RecyclerView для просмотренных аниме -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvWatched"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:layout_marginBottom="16dp"/>
-
-        <!-- Пустой список (показывается когда нет данных) -->
-        <TextView
-            android:id="@+id/tvEmptyList"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:text="Список просмотренных аниме пуст"
-            android:textColor="#A0A0A0"
-            android:gravity="center"
-            android:visibility="gone"/>
-
     </LinearLayout>
 </ScrollView>
